@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Wraps dev.egg.SubLevelWarper.WarpSubLevel() so players sitting in a seat can be put back on it.
+ * Wraps Dimensional Sable's sub-level warp (via SubLevelWarperCompat, works with 1.0.x and 1.1.0+) so players sitting in a seat can be put back on it.
  *
  * Dimensional Sable's TeleportEntity() calls Entity#unRide() on everything before moving it, so
  * every rider is dropped. The seat entity IS carried over (same UUID, mapped into the new plot) but
@@ -65,13 +65,13 @@ public final class SafeWarp {
 
     public static void warp(ServerSubLevel subLevel, ServerLevel destLevel, Vector3d destPos) {
         if (!Config.RESEAT_RIDERS.get()) {
-            dev.egg.SubLevelWarper.WarpSubLevel(subLevel, destLevel, destPos);
+            SubLevelWarperCompat.warp(subLevel, destLevel, destPos);
             return;
         }
 
         List<Ride> rides = captureRides(subLevel.getLevel());
 
-        dev.egg.SubLevelWarper.WarpSubLevel(subLevel, destLevel, destPos);
+        SubLevelWarperCompat.warp(subLevel, destLevel, destPos);
 
         // Where did each seat end up? Remember it, but don't touch the player yet.
         for (Ride ride : rides) {
